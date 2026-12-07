@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen Bakat & Minat - MTsN 1 Kota Palangka Raya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        madrasah: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Pengaturan Khusus Cetak (Print-Ready) */
+        @media print {
+            body {
+                background-color: white !important;
+                color: black !important;
+                font-size: 11pt;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-container {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            /* Pastikan bar grafik tetap berwarna saat dicetak */
+            .progress-bar-fill {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        /* Custom Radio Button Styling */
+        .likert-radio:checked + .likert-label {
+            background-color: #059669;
+            color: white;
+            border-color: #059669;
+            transform: scale(1.03);
+            box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Navbar / Header Aplikasi (Sembunyikan saat Print) -->
+    <header class="bg-madrasah-800 text-white shadow-md no-print sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/10 p-2.5 rounded-xl border border-white/20">
+                    <i data-lucide="compass" class="w-7 h-7 text-emerald-300"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg sm:text-xl leading-tight">Layanan Bimbingan & Konseling</h1>
+                    <p class="text-xs sm:text-sm text-emerald-200">MTsN 1 Kota Palangka Raya &bull; Instrumen Pemetaan Bakat & Minat</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="resetForm()" class="px-3 py-2 text-xs sm:text-sm bg-madrasah-700 hover:bg-madrasah-600 rounded-lg border border-madrasah-600 transition flex items-center gap-1.5" title="Kosongkan semua isian">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Reset Data</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Custom Toast / Notification Box (Pengganti alert) -->
+        <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none no-print">
+            <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 border border-slate-700 max-w-sm">
+                <i id="toast-icon" data-lucide="info" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <p id="toast-message" class="text-sm font-medium"></p>
+            </div>
+        </div>
+
+        <!-- TAB 1: FORMULIR ASESMEN (Sembunyikan saat Print) -->
+        <div id="assessment-section" class="space-y-6 no-print">
+            
+            <!-- Kartu Sambutan Guru BK -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-start gap-4">
+                    <div class="bg-emerald-50 text-madrasah-700 p-3 rounded-xl hidden sm:block">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-slate-900">Assalamu'alaikum Warahmatullahi Wabarakatuh, Ananda Hebat!</h2>
+                        <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                            Setiap peserta didik memiliki potensi unik yang dianugerahkan Allah SWT. Instrumen ini disusun oleh <strong>Guru Bimbingan dan Konseling (BK) MTsN 1 Kota Palangka Raya</strong> untuk membantumu mengenali kecenderungan bakat dan minat pada kegiatan <strong>Intrakurikuler</strong> maupun <strong>Ekstrakurikuler</strong>. Jawablah setiap pernyataan dengan jujur sesuai dengan kondisi dan ketertarikan dirimu sendiri.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Langkah 1: Identitas Peserta Didik -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-2.5 border-b border-slate-100 pb-4 mb-5">
+                    <span class="bg-madrasah-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold">1</span>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-slate-800">Identitas Peserta Didik (Diisi Manual)</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    <div>
+                        <label for="nama" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap Murid <span class="text-rose-500">*</span></label>
+                        <input type="text" id="nama" placeholder="Contoh: Ahmad Fauzan" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-madrasah-500 focus:border-madrasah-500 outline-none transition text-sm bg-slate-50 focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label for="nisn" class="block text-sm font-semibold text-slate-700 mb-1.5">NIS / NISN <span class="text-slate-400 font-normal">(Opsional)</span></label>
+                        <input type="text" id="nisn" placeholder="Masukkan NIS atau NISN" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-madrasah-500 focus:border-madrasah-500 outline-none transition text-sm bg-slate-50 focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label for="kelas" class="block text-sm font-semibold text-slate-700 mb-1.5">Kelas <span class="text-rose-500">*</span></label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <select id="tingkat_kelas" class="col-span-1 px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-madrasah-500 focus:border-madrasah-500 outline-none transition text-sm bg-slate-50 focus:bg-white font-medium">
+                                <option value="">Pilih Tingkat</option>
+                                <option value="VII">Kelas VII</option>
+                                <option value="VIII">Kelas VIII</option>
+                                <option value="IX">Kelas IX</option>
+                            </select>
+                            <input type="text" id="rombel" placeholder="Rombel (Misal: A / Unggulan)" class="col-span-2 px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-madrasah-500 focus:border-madrasah-500 outline-none transition text-sm bg-slate-50 focus:bg-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="tahun_pelajaran" class="block text-sm font-semibold text-slate-700 mb-1.5">Tahun Pelajaran <span class="text-rose-500">*</span></label>
+                        <input type="text" id="tahun_pelajaran" placeholder="Contoh: 2026/2027" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-madrasah-500 focus:border-madrasah-500 outline-none transition text-sm bg-slate-50 focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label for="jenis_kelamin" class="block text-sm font-semibold text-slate-700 mb-1.5">Jenis Kelamin</label>
+                        <select id="jenis_kelamin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-madrasah-500 focus:border-madrasah-500 outline-none transition text-sm bg-slate-50 focus:bg-white">
+                            <option value="">-- Pilih Jenis Kelamin --</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="tanggal_asesmen" class="block text-sm font-semibold text-slate-700 mb-1.5">Tanggal Pengisian</label>
+                        <input type="date" id="tanggal_asesmen" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-madrasah-500 focus:border-madrasah-500 outline-none transition text-sm bg-slate-50 focus:bg-white">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Langkah 2: Petunjuk & Daftar Pernyataan -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="bg-madrasah-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold">2</span>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-slate-800">Instrumen Pernyataan Bakat & Minat</h3>
+                    </div>
+                    <div class="text-xs font-medium bg-amber-50 text-amber-800 px-3 py-1.5 rounded-lg border border-amber-200">
+                        Progress: <span id="progress-text" class="font-bold">0 / 38</span> Pernyataan
+                    </div>
+                </div>
+
+                <!-- Keterangan Skala -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 text-xs sm:text-sm">
+                    <p class="font-semibold text-slate-700 mb-2">Petunjuk Pilihan Jawaban:</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <div class="bg-white px-3 py-2 rounded-lg border border-slate-200 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs">1</span>
+                            <span>Tidak Sesuai</span>
+                        </div>
+                        <div class="bg-white px-3 py-2 rounded-lg border border-slate-200 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs">2</span>
+                            <span>Kurang Sesuai</span>
+                        </div>
+                        <div class="bg-white px-3 py-2 rounded-lg border border-slate-200 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-xs">3</span>
+                            <span>Sesuai</span>
+                        </div>
+                        <div class="bg-white px-3 py-2 rounded-lg border border-slate-200 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-xs">4</span>
+                            <span>Sangat Sesuai</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Container Pertanyaan (Di-render via JS) -->
+                <div id="questions-container" class="space-y-4"></div>
+
+                <!-- Tombol Submit / Analisis -->
+                <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-slate-500 text-center sm:text-left">
+                        Pastikan seluruh identitas wajib dan pernyataan telah terisi sebelum melihat hasil analisis BK.
+                    </p>
+                    <button onclick="processAssessment()" class="w-full sm:w-auto px-6 py-3.5 bg-madrasah-600 hover:bg-madrasah-700 text-white font-display font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        <span>Analisis Hasil Bakat & Minat</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: HASIL ASESMEN (SIAP CETAK) -->
+        <div id="result-section" class="hidden space-y-6">
+            
+            <!-- Action Bar (Sembunyikan saat Print) -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+                <button onclick="backToForm()" class="px-4 py-2 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition flex items-center gap-2">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali Edit Jawaban</span>
+                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="px-5 py-2.5 text-sm font-bold text-white bg-madrasah-600 hover:bg-madrasah-700 rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Cetak Laporan Hasil (PDF / Print)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- LEMBAR LAPORAN HASIL ASESMEN (PRINTABLE AREA) -->
+            <div class="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 print-container">
+                
+                <!-- KOP SURAT RESMI MADRASAH -->
+                <div class="border-b-4 border-double border-slate-900 pb-4 mb-6 flex items-center justify-between gap-4">
+                    <!-- Logo Placeholder / Emblematik -->
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-madrasah-700 flex flex-col items-center justify-center text-madrasah-800 shrink-0 bg-emerald-50/50">
+                        <i data-lucide="book-open-check" class="w-8 h-8 sm:w-9 sm:h-9"></i>
+                        <span class="text-[9px] font-bold tracking-wider mt-0.5">KEMENAG</span>
+                    </div>
+                    <div class="text-center flex-grow">
+                        <p class="text-xs sm:text-sm font-bold tracking-wide uppercase text-slate-700">Kementerian Agama Republik Indonesia</p>
+                        <p class="text-xs sm:text-sm font-bold uppercase text-slate-700">Kantor Kementerian Agama Kota Palangka Raya</p>
+                        <h1 class="font-display font-extrabold text-lg sm:text-xl uppercase tracking-tight text-slate-900 mt-0.5">MADRASAH TSANAWIYAH NEGERI 1 KOTA PALANGKA RAYA</h1>
+                        <p class="text-xs text-slate-600 mt-0.5">Alamat: Jl. AIS. Nasution No. 3 Palangka Raya, Kalimantan Tengah</p>
+                        <p class="text-[11px] font-semibold text-madrasah-700 mt-0.5">UNIT LAYANAN BIMBINGAN DAN KONSELING (BK)</p>
+                    </div>
+                    <div class="w-16 sm:w-20 hidden sm:flex flex-col items-center justify-center text-slate-400 shrink-0">
+                        <div class="border border-slate-300 rounded px-2 py-1 text-[10px] font-mono text-center">
+                            DOKUMEN<br>BK-MTsN1
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judul Laporan -->
+                <div class="text-center mb-6">
+                    <h2 class="font-display font-bold text-base sm:text-lg uppercase underline decoration-2 underline-offset-4 text-slate-900">
+                        LAPORAN HASIL ASESMEN PEMETAAN BAKAT DAN MINAT PESERTA DIDIK
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">Tahun Pelajaran: <span id="res-tahun" class="font-semibold text-slate-900">-</span></p>
+                </div>
+
+                <!-- Identitas Siswa pada Laporan -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-6 text-xs sm:text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-6">
+                        <div class="flex">
+                            <span class="w-36 text-slate-500">Nama Peserta Didik</span>
+                            <span class="mr-2">:</span>
+                            <span id="res-nama" class="font-bold text-slate-900 uppercase">-</span>
+                        </div>
+                        <div class="flex">
+                            <span class="w-36 text-slate-500">Kelas / Rombel</span>
+                            <span class="mr-2">:</span>
+                            <span id="res-kelas" class="font-bold text-slate-900">-</span>
+                        </div>
+                        <div class="flex">
+                            <span class="w-36 text-slate-500">NIS / NISN</span>
+                            <span class="mr-2">:</span>
+                            <span id="res-nisn" class="font-semibold text-slate-800">-</span>
+                        </div>
+                        <div class="flex">
+                            <span class="w-36 text-slate-500">Jenis Kelamin</span>
+                            <span class="mr-2">:</span>
+                            <span id="res-jk" class="font-semibold text-slate-800">-</span>
+                        </div>
+                        <div class="flex">
+                            <span class="w-36 text-slate-500">Tanggal Asesmen</span>
+                            <span class="mr-2">:</span>
+                            <span id="res-tanggal" class="font-semibold text-slate-800">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SOROTAN UTAMA: POTENSI PALING KUAT -->
+                <div class="mb-7">
+                    <h3 class="font-display font-bold text-sm uppercase tracking-wider text-madrasah-800 mb-3 flex items-center gap-2">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        <span>A. Rekomendasi Bakat & Minat Paling Dominan (Terkuat)</span>
+                    </h3>
+                    
+                    <div id="top-recommendations" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <!-- Diisi secara dinamis oleh JS -->
+                    </div>
+                </div>
+
+                <!-- RINCIAN PROFIL PER KATEGORI -->
+                <div class="mb-7 space-y-5">
+                    <h3 class="font-display font-bold text-sm uppercase tracking-wider text-madrasah-800 border-b border-slate-200 pb-2 flex items-center gap-2">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                        <span>B. Profil Skor Pemetaan Seluruh Bidang Kegiatan</span>
+                    </h3>
+
+                    <!-- 1. Intrakurikuler -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase text-slate-700 mb-2 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100">
+                            1. Kegiatan Intrakurikuler Unggulan
+                        </h4>
+                        <div id="chart-intra" class="space-y-2.5 px-1"></div>
+                    </div>
+
+                    <!-- 2. Ekstrakurikuler Akademik -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase text-slate-700 mb-2 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100">
+                            2. Ekstrakurikuler Bidang Akademik
+                        </h4>
+                        <div id="chart-akademik" class="space-y-2.5 px-1"></div>
+                    </div>
+
+                    <!-- 3. Ekstrakurikuler Non-Akademik -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase text-slate-700 mb-2 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-100">
+                            3. Ekstrakurikuler Bidang Non-Akademik (Olahraga, Seni, Keagamaan & Kepanduan)
+                        </h4>
+                        <div id="chart-nonakademik" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 px-1"></div>
+                    </div>
+                </div>
+
+                <!-- ANALISIS & CATATAN GURU BK -->
+                <div class="mb-8 bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <h4 class="font-display font-bold text-xs uppercase text-slate-800 mb-1.5">C. Interpretasi & Rekomendasi Konselor / Guru BK:</h4>
+                    <p id="bk-interpretation" class="text-xs sm:text-sm text-slate-700 leading-relaxed text-justify"></p>
+                    <div class="mt-3 pt-2 border-t border-slate-200/80">
+                        <p class="text-[11px] text-slate-500 italic">
+                            Catatan Tambahan Guru BK: _______________________________________________________________________________________
+                        </p>
+                    </div>
+                </div>
+
+                <!-- KOLOM TANDA TANGAN (SIAP CETAK) -->
+                <div class="grid grid-cols-3 gap-4 text-xs sm:text-sm text-center pt-4">
+                    <div>
+                        <p class="text-slate-600">Mengetahui,</p>
+                        <p class="font-semibold text-slate-800">Orang Tua / Wali Murid</p>
+                        <div class="h-16 sm:h-20"></div>
+                        <p class="font-bold text-slate-900">( ........................................ )</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-600">&nbsp;</p>
+                        <p class="font-semibold text-slate-800">Peserta Didik</p>
+                        <div class="h-16 sm:h-20"></div>
+                        <p id="ttd-nama-siswa" class="font-bold text-slate-900 underline">( Nama Siswa )</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-600">Palangka Raya, <span id="ttd-tanggal">....................</span></p>
+                        <p class="font-semibold text-slate-800">Guru Bimbingan & Konseling</p>
+                        <div class="h-16 sm:h-20"></div>
+                        <p class="font-bold text-slate-900">( ........................................ )</p>
+                        <p class="text-[11px] text-slate-500">NIP. ....................................</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer (Sembunyikan saat Print) -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
+        <p>&copy; Unit Bimbingan dan Konseling (BK) MTsN 1 Kota Palangka Raya &bull; Jl. AIS. Nasution No. 3 Palangka Raya</p>
+    </footer>
+
+    <script>
+        // ============================================================================
+        // DATA INSTRUMEN BAKAT & MINAT (19 BIDANG KEGIATAN MTsN 1 PALANGKA RAYA)
+        // Setiap bidang memiliki 2 pernyataan indikator psikologis & perilaku (Total 38)
+        // ============================================================================
+        const categories = [
+            // --- INTRAKURIKULER (2 Bidang) ---
+            {
+                id: 'tahfiz',
+                name: 'Tahfiz Al-Qur\'an',
+                group: 'Intrakurikuler',
+                desc: 'Memiliki kecerdasan spiritual, daya ingat kuat terhadap ayat suci, serta ketekunan dalam menghafal dan menjaga muraja\'ah Al-Qur\'an.',
+                statements: [
+                    "Saya senang menghafal surat-surat dalam Al-Qur'an dan merasa tenang ketika melakukan muraja'ah (mengulang hafalan).",
+                    "Saya memiliki target pribadi untuk menambah hafalan Al-Qur'an setiap pekan dan berusaha menjaga tajwid bacaan saya."
+                ]
+            },
+            {
+                id: 'osim',
+                name: 'OSIM (Organisasi Siswa Intra Madrasah)',
+                group: 'Intrakurikuler',
+                desc: 'Memiliki jiwa kepemimpinan (leadership), kemampuan komunikasi publik, manajemen acara, dan tanggung jawab organisasi.',
+                statements: [
+                    "Saya senang memimpin teman-teman, mengatur jalannya kegiatan madrasah, dan berani menyampaikan pendapat di depan umum.",
+                    "Saya tertarik menjadi pengurus organisasi sekolah untuk belajar merancang program kerja dan bekerja sama dalam tim kepanitiaan."
+                ]
+            },
+
+            // --- EKSTRAKURIKULER AKADEMIK (5 Bidang) ---
+            {
+                id: 'olimpiade_mtk',
+                name: 'Olimpiade Matematika',
+                group: 'Akademik',
+                desc: 'Memiliki kecerdasan logis-matematis tinggi, menyukai pemecahan masalah abstrak, pola angka, dan tantangan berhitung cepat.',
+                statements: [
+                    "Saya sangat tertantang dan bersemangat ketika diberikan soal-soal logika, teka-teki angka, atau rumus matematika yang rumit.",
+                    "Saya senang berlatih memecahkan soal-soal kompetisi matematika tingkat lanjut di luar jam pelajaran reguler."
+                ]
+            },
+            {
+                id: 'olimpiade_ipa',
+                name: 'Olimpiade IPA',
+                group: 'Akademik',
+                desc: 'Memiliki rasa ingin tahu ilmiah yang kuat terhadap fenomena alam, eksperimen biologi/fisika, dan analisis sebab-akibat.',
+                statements: [
+                    "Saya suka mengamati fenomena alam, melakukan percobaan sains, dan mencari tahu bagaimana cara kerja makhluk hidup maupun benda fisik.",
+                    "Saya tertarik mendalami materi biologi dan fisika secara mendalam untuk mengikuti ajang kompetisi sains (KSM/OSN)."
+                ]
+            },
+            {
+                id: 'ecom',
+                name: 'Bahasa Inggris / Ecom (English Community)',
+                group: 'Akademik',
+                desc: 'Memiliki kecerdasan linguistik asing (Inggris), percaya diri dalam speaking, storytelling, debat, dan literasi global.',
+                statements: [
+                    "Saya senang menonton video, membaca cerita, atau berkomunikasi menggunakan Bahasa Inggris dalam keseharian.",
+                    "Saya tertarik mengikuti lomba speech (pidato), storytelling, atau debat menggunakan Bahasa Inggris."
+                ]
+            },
+            {
+                id: 'acom',
+                name: 'Bahasa Arab / Acom (Arabic Community)',
+                group: 'Akademik',
+                desc: 'Memiliki minat mendalam pada bahasa Al-Qur\'an, muhadatsah (percakapan Arab), qira\'atul kutub, dan khitobah.',
+                statements: [
+                    "Saya tertarik melatih kemampuan percakapan Bahasa Arab (muhadatsah) dan memperkaya kosakata Bahasa Arab saya.",
+                    "Saya senang mempelajari kaidah bahasa Arab dan ingin tampil dalam kegiatan pidato (khitobah) atau cerdas cermat Bahasa Arab."
+                ]
+            },
+            {
+                id: 'kir',
+                name: 'Karya Tulis Ilmiah (KIR)',
+                group: 'Akademik',
+                desc: 'Memiliki kemampuan berpikir kritis, gemar membaca literatur, meneliti suatu fenomena, dan menuangkannya dalam tulisan sistematis.',
+                statements: [
+                    "Saya suka mengamati permasalahan di lingkungan sekitar lalu mencari solusi melalui pengamatan, wawancara, atau membaca buku/artikel.",
+                    "Saya senang menulis laporan penelitian, esai ilmiah, dan mempresentasikan hasil temuan saya secara sistematis."
+                ]
+            },
+
+            // --- EKSTRAKURIKULER NON-AKADEMIK (12 Bidang) ---
+            {
+                id: 'futsal',
+                name: 'Futsal',
+                group: 'Non-Akademik',
+                desc: 'Memiliki kelincahan gerak kaki, koordinasi tim yang cepat, stamina fisik yang baik, dan strategi permainan lapangan.',
+                statements: [
+                    "Saya sangat bersemangat bermain bola/futsal bersama teman dan selalu ingin melatih teknik menggiring serta menendang bola.",
+                    "Saya menikmati permainan olahraga tim yang membutuhkan kecepatan gerak, kerja sama, dan strategi menyerang maupun bertahan."
+                ]
+            },
+            {
+                id: 'basket',
+                name: 'Bola Basket',
+                group: 'Non-Akademik',
+                desc: 'Memiliki koordinasi tangan-mata yang presisi, ketangkasan melompat, sportivitas tinggi, dan dinamika tim.',
+                statements: [
+                    "Saya tertarik melatih teknik dribbling, passing, dan menembak bola ke dalam ring (shooting) pada olahraga basket.",
+                    "Saya menyukai olahraga yang mengandalkan kelincahan tangan, lompatan, dan kekompakan tim di lapangan."
+                ]
+            },
+            {
+                id: 'karate',
+                name: 'Karate',
+                group: 'Non-Akademik',
+                desc: 'Memiliki kedisiplinan diri tinggi, kekuatan fisik, fokus mental, ketangkasan bela diri, dan pengendalian emosi.',
+                statements: [
+                    "Saya tertarik mempelajari seni bela diri karate untuk melatih kedisiplinan, keberanian, dan ketahanan fisik saya.",
+                    "Saya menyukai latihan gerakan jurus (kata) maupun pertarungan olahraga (kumite) dengan menjunjung tinggi sportivitas."
+                ]
+            },
+            {
+                id: 'tari',
+                name: 'Seni Tari',
+                group: 'Non-Akademik',
+                desc: 'Memiliki kecerdasan kinestetik-artistik, keluwesan gerak tubuh, kepekaan irama, dan ekspresi seni pertunjukan.',
+                statements: [
+                    "Saya senang mengekspresikan diri melalui gerakan tubuh yang selaras dengan alunan musik (tari tradisional maupun kreasi).",
+                    "Saya merasa percaya diri ketika tampil menari di atas panggung dalam acara pentas seni atau perlombaan."
+                ]
+            },
+            {
+                id: 'hadrah',
+                name: 'Hadrah / Habsyi',
+                group: 'Non-Akademik',
+                desc: 'Memiliki kecintaan pada seni musik Islami, kekompakan tabuhan rebana, serta olah vokal shalawat.',
+                statements: [
+                    "Saya senang melantunkan shalawat Nabi dan tertarik memainkan alat musik perkusi Islami seperti rebana/terbang.",
+                    "Saya menikmati kebersamaan dalam grup shalawat habsyi untuk memeriahkan peringatan hari besar Islam di madrasah."
+                ]
+            },
+            {
+                id: 'kaligrafi',
+                name: 'Kaligrafi',
+                group: 'Non-Akademik',
+                desc: 'Memiliki kecerdasan visual-spasial, ketelitian tinggi, kesabaran, dan estetika dalam seni menulis indah huruf Arab.',
+                statements: [
+                    "Saya senang menggambar, mewarnai, dan melatih keindahan tulisan huruf-huruf Arab (khat) dengan penuh ketelitian.",
+                    "Saya betah duduk tenang berjam-jam untuk menghasilkan karya seni lukis atau tulisan kaligrafi yang rapi dan estetis."
+                ]
+            },
+            {
+                id: 'tilawah',
+                name: 'Tilawah Al-Qur\'an',
+                group: 'Non-Akademik',
+                desc: 'Memiliki bakat olah vokal bernuansa Qur\'ani, napas panjang, dan kepekaan tinggi terhadap irama lagu (maqamat) Al-Qur\'an.',
+                statements: [
+                    "Saya senang melantunkan ayat suci Al-Qur'an dengan irama lagu (seni baca Al-Qur'an / nagham) yang merdu.",
+                    "Saya tertarik berlatih teknik pernapasan dan variasi nada tilawah untuk mengikuti ajang MTQ."
+                ]
+            },
+            {
+                id: 'marching_band',
+                name: 'Marching Band',
+                group: 'Non-Akademik',
+                desc: 'Memiliki kedisiplinan baris-berbaris, kepekaan ritme musik ansambel, dan kemampuan tampil kompak dalam formasi besar.',
+                statements: [
+                    "Saya tertarik memainkan alat musik tiup, perkusi, atau menjadi bagian dari barisan bendera (colour guard) dalam tim marching band.",
+                    "Saya menyukai kegiatan yang memadukan permainan musik yang megah dengan kedisiplinan gerak langkah yang serempak."
+                ]
+            },
+            {
+                id: 'pmr',
+                name: 'PMR (Palang Merah Remaja)',
+                group: 'Non-Akademik',
+                desc: 'Memiliki empati sosial tinggi, kepedulian terhadap kesehatan, ketenangan dalam situasi darurat, dan jiwa kemanusiaan.',
+                statements: [
+                    "Saya memiliki kepedulian tinggi untuk menolong teman yang sakit atau terluka dan ingin belajar teknik Pertolongan Pertama (P3K).",
+                    "Saya tertarik dengan dunia kesehatan, kebersihan lingkungan, dan kegiatan sosial kemanusiaan di madrasah."
+                ]
+            },
+            {
+                id: 'pramuka',
+                name: 'Pramuka',
+                group: 'Non-Akademik',
+                desc: 'Memiliki jiwa petualang, kemandirian, keterampilan bertahan di alam terbuka, sandi/tali-temali, dan kepemimpinan regu.',
+                statements: [
+                    "Saya menyukai kegiatan di alam terbuka seperti berkemah, penjelajahan, tali-temali, dan mempelajari kode/sandi pramuka.",
+                    "Saya senang melatih kemandirian, kedisiplinan, dan kekompakan regu dalam berbagai kegiatan kepramukaan."
+                ]
+            },
+            {
+                id: 'pikr',
+                name: 'PIK-R (Pusat Informasi & Konseling Remaja)',
+                group: 'Non-Akademik',
+                desc: 'Memiliki kecerdasan interpersonal, pendengar yang baik, peduli isu kesehatan remaja, dan mampu menjadi konselor sebaya.',
+                statements: [
+                    "Teman-teman sering merasa nyaman bercerita atau curhat kepada saya karena saya senang mendengarkan dan memberi dukungan positif.",
+                    "Saya tertarik menjadi edukator sebaya untuk mengampanyekan pola hidup sehat, anti-perundungan (bullying), dan perencanaan masa depan remaja."
+                ]
+            },
+            {
+                id: 'musik_tradisional',
+                name: 'Musik Tradisional',
+                group: 'Non-Akademik',
+                desc: 'Memiliki kecerdasan musikal dan kecintaan terhadap pelestarian alat musik daerah (seperti Kecapi, Gambus, Garantung/Kalteng).',
+                statements: [
+                    "Saya senang mendengarkan dan tertarik belajar memainkan alat musik tradisional daerah (seperti kecapi, garantung, atau gambus).",
+                    "Saya bangga melestarikan kesenian musik budaya daerah Kalimantan Tengah maupun Nusantara melalui pertunjukan seni."
+                ]
+            }
+        ];
+
+        // Acak urutan pertanyaan saat ditampilkan agar siswa menjawab secara objektif (tidak menebak pola)
+        let flatQuestions = [];
+
+        function initApp() {
+            // Set tanggal hari ini secara default namun tetap bisa diubah manual
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggal_asesmen').value = today;
+
+            // Susun daftar pernyataan dengan pengacakan terstruktur (interleaved)
+            flatQuestions = [];
+            const maxStatements = 2;
+            for (let sIdx = 0; sIdx < maxStatements; sIdx++) {
+                categories.forEach((cat) => {
+                    flatQuestions.push({
+                        qId: `${cat.id}_${sIdx}`,
+                        catId: cat.id,
+                        catName: cat.name,
+                        group: cat.group,
+                        text: cat.statements[sIdx]
+                    });
+                });
+            }
+
+            renderQuestions();
+            lucide.createIcons();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            flatQuestions.forEach((q, index) => {
+                const num = index + 1;
+                const card = document.createElement('div');
+                card.id = `card_${q.qId}`;
+                card.className = "p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-emerald-200 transition";
+
+                card.innerHTML = `
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3 flex-grow">
+                            <span class="bg-white border border-slate-200 text-slate-600 font-bold text-xs w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                                ${num}
+                            </span>
+                            <p class="text-sm sm:text-[15px] text-slate-800 font-medium leading-relaxed">
+                                ${q.text}
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-2 shrink-0 sm:w-80">
+                            ${[1, 2, 3, 4].map(val => {
+                                const labels = {1: 'Tidak', 2: 'Kurang', 3: 'Sesuai', 4: 'Sangat'};
+                                return `
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="${q.qId}" value="${val}" class="sr-only likert-radio" onchange="updateProgress('${q.qId}')">
+                                        <div class="likert-label text-center py-2 px-1 rounded-lg border border-slate-300 bg-white text-slate-600 transition select-none">
+                                            <div class="font-bold text-xs sm:text-sm">${val}</div>
+                                            <div class="text-[10px] leading-tight mt-0.5 opacity-90">${labels[val]}</div>
+                                        </div>
+                                    </label>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            updateProgress();
+        }
+
+        function updateProgress(changedQId = null) {
+            if (changedQId) {
+                const card = document.getElementById(`card_${changedQId}`);
+                if (card) {
+                    card.classList.remove('border-rose-400', 'bg-rose-50/40');
+                    card.classList.add('border-emerald-200', 'bg-white');
+                }
+            }
+
+            let answeredCount = 0;
+            flatQuestions.forEach(q => {
+                const selected = document.querySelector(`input[name="${q.qId}"]:checked`);
+                if (selected) answeredCount++;
+            });
+
+            document.getElementById('progress-text').textContent = `${answeredCount} / ${flatQuestions.length}`;
+        }
+
+        // Notifikasi Toast (Pengganti alert)
+        function showToast(message, type = 'warning') {
+            const box = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = message;
+            if (type === 'error') {
+                iconEl.setAttribute('data-lucide', 'alert-circle');
+                iconEl.className = 'w-5 h-5 text-rose-400 shrink-0';
+            } else if (type === 'success') {
+                iconEl.setAttribute('data-lucide', 'check-circle-2');
+                iconEl.className = 'w-5 h-5 text-emerald-400 shrink-0';
+            } else {
+                iconEl.setAttribute('data-lucide', 'info');
+                iconEl.className = 'w-5 h-5 text-amber-400 shrink-0';
+            }
+            lucide.createIcons();
+
+            box.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        function processAssessment() {
+            // 1. Validasi Identitas Wajib
+            const nama = document.getElementById('nama').value.trim();
+            const tingkat = document.getElementById('tingkat_kelas').value;
+            const rombel = document.getElementById('rombel').value.trim();
+            const tahun = document.getElementById('tahun_pelajaran').value.trim();
+            const nisn = document.getElementById('nisn').value.trim();
+            const jk = document.getElementById('jenis_kelamin').value;
+            const tanggalRaw = document.getElementById('tanggal_asesmen').value;
+
+            if (!nama) {
+                showToast('Mohon isi Nama Lengkap Murid terlebih dahulu.', 'error');
+                document.getElementById('nama').focus();
+                return;
+            }
+            if (!tingkat) {
+                showToast('Mohon pilih Tingkat Kelas (VII, VIII, atau IX).', 'error');
+                document.getElementById('tingkat_kelas').focus();
+                return;
+            }
+            if (!tahun) {
+                showToast('Mohon isi Tahun Pelajaran secara manual (misal: 2026/2027).', 'error');
+                document.getElementById('tahun_pelajaran').focus();
+                return;
+            }
+
+            // 2. Validasi Jawaban Pernyataan
+            let firstUnanswered = null;
+            let unansweredCount = 0;
+
+            flatQuestions.forEach(q => {
+                const selected = document.querySelector(`input[name="${q.qId}"]:checked`);
+                const card = document.getElementById(`card_${q.qId}`);
+                if (!selected) {
+                    unansweredCount++;
+                    card.classList.add('border-rose-400', 'bg-rose-50/40');
+                    if (!firstUnanswered) firstUnanswered = card;
+                }
+            });
+
+            if (unansweredCount > 0) {
+                showToast(`Masih ada ${unansweredCount} pernyataan yang belum dijawab.`, 'error');
+                if (firstUnanswered) {
+                    firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            // 3. Hitung Skor Per Kategori
+            const results = categories.map(cat => {
+                let rawScore = 0;
+                const maxScore = cat.statements.length * 4; // 2 * 4 = 8
+                cat.statements.forEach((_, idx) => {
+                    const val = parseInt(document.querySelector(`input[name="${cat.id}_${idx}"]:checked`).value);
+                    rawScore += val;
+                });
+                const percentage = Math.round((rawScore / maxScore) * 100);
+                return {
+                    ...cat,
+                    rawScore,
+                    maxScore,
+                    percentage
+                };
+            });
+
+            // Urutkan dari skor tertinggi ke terendah untuk menemukan yang paling kuat
+            const sortedResults = [...results].sort((a, b) => b.percentage - a.percentage || b.rawScore - a.rawScore);
+
+            // 4. Tampilkan Data Identitas ke Laporan
+            document.getElementById('res-nama').textContent = nama;
+            document.getElementById('ttd-nama-siswa').textContent = `( ${nama} )`;
+            document.getElementById('res-kelas').textContent = rombel ? `Kelas ${tingkat} - ${rombel}` : `Kelas ${tingkat}`;
+            document.getElementById('res-tahun').textContent = tahun;
+            document.getElementById('res-nisn').textContent = nisn || '-';
+            document.getElementById('res-jk').textContent = jk || '-';
+
+            // Format Tanggal Indonesia
+            let formattedDate = '-';
+            if (tanggalRaw) {
+                const dateObj = new Date(tanggalRaw);
+                formattedDate = dateObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            }
+            document.getElementById('res-tanggal').textContent = formattedDate;
+            document.getElementById('ttd-tanggal').textContent = formattedDate !== '-' ? formattedDate : '....................';
+
+            // 5. Render Top 3 Potensi Terkuat
+            renderTopRecommendations(sortedResults);
+
+            // 6. Render Grafik Batang Per Kelompok
+            renderGroupBars(results.filter(r => r.group === 'Intrakurikuler'), 'chart-intra', 'bg-emerald-600');
+            renderGroupBars(results.filter(r => r.group === 'Akademik'), 'chart-akademik', 'bg-blue-600');
+            renderGroupBars(results.filter(r => r.group === 'Non-Akademik'), 'chart-nonakademik', 'bg-amber-500');
+
+            // 7. Render Narasi Interpretasi Profesional Guru BK
+            generateBKInterpretation(nama, tingkat, sortedResults);
+
+            // 8. Pindah Tampilan ke Hasil
+            document.getElementById('assessment-section').classList.add('hidden');
+            document.getElementById('result-section').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+            showToast('Analisis bakat dan minat berhasil dibuat!', 'success');
+        }
+
+        function renderTopRecommendations(sortedResults) {
+            const container = document.getElementById('top-recommendations');
+            container.innerHTML = '';
+
+            // Ambil 3 teratas
+            const top3 = sortedResults.slice(0, 3);
+
+            top3.forEach((item, idx) => {
+                const isFirst = idx === 0;
+                const badgeColor = isFirst 
+                    ? 'bg-emerald-600 text-white' 
+                    : (idx === 1 ? 'bg-slate-800 text-white' : 'bg-slate-600 text-white');
+                const borderStyle = isFirst 
+                    ? 'border-2 border-emerald-500 bg-emerald-50/40' 
+                    : 'border border-slate-200 bg-white';
+
+                const card = document.createElement('div');
+                card.className = `rounded-xl p-4 ${borderStyle} flex flex-col justify-between`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${badgeColor}">
+                                ${isFirst ? '★ Potensi Utama #1' : `Potensi Kuat #${idx + 1}`}
+                            </span>
+                            <span class="font-display font-extrabold text-sm text-emerald-700">${item.percentage}%</span>
+                        </div>
+                        <h4 class="font-display font-bold text-sm sm:text-base text-slate-900 leading-snug">${item.name}</h4>
+                        <p class="text-[11px] font-semibold text-slate-500 mt-0.5">Kategori: ${item.group}</p>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${item.desc}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderGroupBars(items, containerId, barColorClass) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            // Urutkan dalam kelompok dari tertinggi agar rapi saat dibaca
+            const sortedGroup = [...items].sort((a, b) => b.percentage - a.percentage);
+
+            sortedGroup.forEach(item => {
+                const isHigh = item.percentage >= 75;
+                const row = document.createElement('div');
+                row.className = "text-xs";
+                row.innerHTML = `
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-semibold ${isHigh ? 'text-slate-900' : 'text-slate-700'}">
+                            ${item.name} ${isHigh ? '<span class="text-[10px] text-emerald-700 font-bold">(Sangat Menonjol)</span>' : ''}
+                        </span>
+                        <span class="font-bold text-slate-800">${item.percentage}%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                        <div class="progress-bar-fill ${barColorClass} h-2.5 rounded-full" style="width: ${item.percentage}%"></div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function generateBKInterpretation(nama, tingkat, sortedResults) {
+            const top1 = sortedResults[0];
+            const top2 = sortedResults[1];
+            const top3 = sortedResults[2];
+
+            // Cari yang terkuat di masing-masing rumpun
+            const bestIntra = sortedResults.find(r => r.group === 'Intrakurikuler');
+            const bestAkademik = sortedResults.find(r => r.group === 'Akademik');
+            const bestNonAkademik = sortedResults.find(r => r.group === 'Non-Akademik');
+
+            const text = `Berdasarkan hasil asesmen pemetaan bakat dan minat yang telah diisi oleh ananda <strong>${nama}</strong> (Kelas ${tingkat}), terlihat bahwa kecenderungan minat dan potensi paling kuat berada pada bidang <strong>${top1.name}</strong> (skor ${top1.percentage}%), diikuti oleh <strong>${top2.name}</strong> (${top2.percentage}%) dan <strong>${top3.name}</strong> (${top3.percentage}%). Secara spesifik per rumpun kegiatan di MTsN 1 Kota Palangka Raya, potensi tertinggi pada kegiatan Intrakurikuler adalah <strong>${bestIntra.name}</strong> (${bestIntra.percentage}%), pada Ekstrakurikuler Akademik adalah <strong>${bestAkademik.name}</strong> (${bestAkademik.percentage}%), dan pada Ekstrakurikuler Non-Akademik adalah <strong>${bestNonAkademik.name}</strong> (${bestNonAkademik.percentage}%). Disarankan agar peserta didik memfokuskan pengembangan dirinya pada kegiatan tersebut melalui pembinaan rutin di madrasah serta berkonsultasi lebih lanjut dengan Guru BK dan Pembina Ekstrakurikuler.`;
+
+            document.getElementById('bk-interpretation').innerHTML = text;
+        }
+
+        function backToForm() {
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('assessment-section').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            // Kosongkan seluruh input identitas secara manual
+            document.getElementById('nama').value = '';
+            document.getElementById('nisn').value = '';
+            document.getElementById('tingkat_kelas').value = '';
+            document.getElementById('rombel').value = '';
+            document.getElementById('tahun_pelajaran').value = '';
+            document.getElementById('jenis_kelamin').value = '';
+            
+            // Reset semua pilihan radio button
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(r => r.checked = false);
+
+            // Reset styling kartu pernyataan
+            flatQuestions.forEach(q => {
+                const card = document.getElementById(`card_${q.qId}`);
+                if (card) {
+                    card.classList.remove('border-rose-400', 'bg-rose-50/40', 'border-emerald-200', 'bg-white');
+                }
+            });
+
+            updateProgress();
+            backToForm();
+            showToast('Seluruh data berhasil dikosongkan.', 'info');
+        }
+
+        // Jalankan inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
